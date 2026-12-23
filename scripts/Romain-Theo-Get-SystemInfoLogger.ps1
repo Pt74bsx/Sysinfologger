@@ -1,35 +1,25 @@
 <#
-.NOTES
-    —————————————————————————————————————————————————————————————————————————————
-    ETML
-    Nom du script:	P_SysLogger.ps1
-    Auteur:	Romain Augusto && Théo Tessari
-    Date:	24.04.2026
- 	—————————————————————————————————————————————————————————————————————————————
-    Modifications
- 	Date  : -
- 	Auteur: -
- 	Raisons: -
- 	—————————————————————————————————————————————————————————————————————————————
 .SYNOPSIS
-	Collecter des informations système à partir de l'ordinateur local ou d'une machine distante pour enregistrer ces informations dans un fichier journal (log).
- 	
-.DESCRIPTION
-    Collecter des informations système à partir de l'ordinateur local ou d'une machine distante pour enregistrer ces informations dans un fichier journal (log).
-  	
-.PARAMETER IPAddress
-    Paramètre optionnel qui sert à fournir une ip pour que le script puisse se connecter à cette IP.
+    Collecte les informations système d’une machine Windows.
 
-.OUTPUTS
-	Retourne des informations système à partir de l'ordinateur local ou d'une machine distante.
-	
+.DESCRIPTION
+    Affiche les informations collectées dans la console et les ajoute à sysloginfo.log,
+    placé à côté du script. Sans adresse IP, la collecte s’effectue sur la machine locale.
+
+.PARAMETER IPAddress
+    Adresse IP de la machine Windows distante à interroger via PowerShell Remoting.
+
 .EXAMPLE
-	.\Romain-Write-Numbers.ps1 -IPAddress  172.28.128.1
-	Résultat : 
-	
+    .\Romain-Theo-Get-SystemInfoLogger.ps1
+    Collecte les informations de la machine locale.
+
 .EXAMPLE
-	.\P_SysLogger.ps1
-	Résultat : Le script nous donne plain d'informations sur notre machine, puis le script stock tout dans un fichier de log.
+    .\Romain-Theo-Get-SystemInfoLogger.ps1 -IPAddress 192.0.2.20
+    Collecte les informations d’une machine distante.
+
+.NOTES
+    Projet ETML du 24 avril 2026.
+    Auteurs : Romain Augusto et Théo Tessari.
 #>
 
 # ———— DÉFINITION DES PARAMÈTRES ——————————————————————————————————————————————————————————————————————————————————————————————
@@ -52,7 +42,7 @@ function Write-Log ([string]$text) {
     $text | Out-File -LiteralPath $script:logFile -Append -Encoding UTF8 -ErrorAction Stop
 }
 
-# ———— ALLIGNER DES VALEURS ————————————————
+# ———— ALIGNER DES VALEURS ————————————————
 function Line ($Label, $Value) {
     $Label = $Label.Trim()                  # ———— Supprime les espaces, tabulations et retours à la ligne
     $width = 14
@@ -92,7 +82,7 @@ function Get-MachineInfo ($IPAddress) {
     $script:date = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 }
 
-# ———— ZONE DE TESTS ——————————————————————————————————————————————————————————————————————————————————————————————
+# ———— VÉRIFICATION DES DROITS ——————————————————————————————————————————————————————————————————————————————————————————————
 #  ———— ADMIN ————————————————
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltinRole]::Administrator)) {
     throw [System.UnauthorizedAccessException] "Le script doit être exécuté avec les droits administrateur"
