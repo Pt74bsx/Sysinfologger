@@ -87,6 +87,8 @@ L'exécution distante dépend de la configuration PowerShell Remoting, de WinRM,
 Sysinfologger/
 ├── scripts/
 │   └── Romain-Theo-Get-SystemInfoLogger.ps1
+├── tests/
+│   └── Check-Collection.ps1
 ├── doc/
 │   ├── rapport du projet
 │   ├── journal de travail
@@ -139,13 +141,22 @@ L'administration distante comporte des risques. Avant utilisation :
 - formatage des sorties ;
 - travail collaboratif et documentation technique.
 
+## 🧪 Vérifications automatisées
+
+Depuis la racine du dépôt, avec PowerShell 7 :
+
+```powershell
+pwsh -NoProfile -File ./tests/Check-Collection.ps1
+```
+
+Le test simule les collectes locale et distante sans contacter Windows ou WinRM. GitHub Actions exécute aussi ce contrôle sur Windows lors des pull requests vers `main`.
+
 ## ⚠️ Limites actuelles
 
 - fonctionnement principalement prévu pour Windows ;
 - besoin de privilèges élevés ;
 - dépendance à la configuration des machines distantes ;
 - volume potentiellement important de données pour la liste des logiciels ;
-- absence de tests automatisés ;
 - journal texte sans rotation ni politique de rétention.
 
 ## 🔭 Améliorations possibles
@@ -156,7 +167,7 @@ L'administration distante comporte des risques. Avant utilisation :
 - améliorer la gestion détaillée des erreurs ;
 - produire un rapport HTML ;
 - prendre en charge plusieurs machines en une seule commande ;
-- ajouter des tests avec Pester ;
+- étendre les tests à un environnement Windows avec WinRM ;
 - signer numériquement le script.
 
 ## 📚 Documentation
