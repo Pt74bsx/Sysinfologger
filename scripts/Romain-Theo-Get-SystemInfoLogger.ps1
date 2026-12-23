@@ -49,7 +49,7 @@ $logFile = Join-Path -Path $PSScriptRoot -ChildPath "sysloginfo.log"
 
 # ———— ÉCRIRE DES LOGS ————————————————
 function Write-Log ([string]$text) {
-    $text | Out-File -FilePath $script:logFile -Append -Encoding UTF8
+    $text | Out-File -LiteralPath $script:logFile -Append -Encoding UTF8 -ErrorAction Stop
 }
 
 # ———— ALLIGNER DES VALEURS ————————————————
