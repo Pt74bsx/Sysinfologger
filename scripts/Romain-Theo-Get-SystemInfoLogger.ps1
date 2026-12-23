@@ -104,6 +104,8 @@ if ($IPAddress) {
 
     # ———— TRUE ————————————————
     if ($pingResult) {
+        $script:session = $null
+        $script:cimSession = $null
         try {        
             # ———— Ouvre une session sur l'IP fournie en paramètre
             $cred = Get-Credential
@@ -111,14 +113,18 @@ if ($IPAddress) {
             $script:cimSession = New-CimSession -ComputerName $IPAddress.ToString() -Credential $cred -ErrorAction Stop
 
             Get-MachineInfo -IPAddress $IPAddress
-
-            # ———— Fermeture de la session
-            Remove-PSSession -Session $script:session
-            Remove-CimSession -CimSession $script:cimSession
         }
         catch {    
             Write-Host "Erreur : impossible de se connecter à la machine distante" -ForegroundColor Red
             exit 1
+        }
+        finally {
+            if ($script:cimSession) {
+                Remove-CimSession -CimSession $script:cimSession -ErrorAction Continue
+            }
+            if ($script:session) {
+                Remove-PSSession -Session $script:session -ErrorAction Continue
+            }
         }
     }
     # ———— FALSE ————————————————
