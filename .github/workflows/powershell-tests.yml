@@ -17,3 +17,6 @@ jobs:
       - name: Vérifier la collecte simulée
         shell: pwsh
         run: ./tests/Check-Collection.ps1
+      - name: Vérifier le journal
+        shell: pwsh
+        run: ./tests/Check-Log.ps1
