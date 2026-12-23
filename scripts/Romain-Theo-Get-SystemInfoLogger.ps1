@@ -183,7 +183,8 @@ $script:programInstalled | Select-Object Name, Version | Sort-Object Name | Form
 
 # ———— DISQUES ————————————————
 Write-Host "————— DISQUES —————"
-$script:disks | Select-Object DeviceID,
+$disksWithCapacity = $script:disks | Where-Object { $_.Size -gt 0 }
+$disksWithCapacity | Select-Object DeviceID,
     @{Name='FreeGB';Expression={[math]::Round($_.FreeSpace/1GB,2)}},
     @{Name='TotalGB';Expression={[math]::Round($_.Size/1GB,2)}},
     @{Name='Free%';Expression={[math]::Round(($_.FreeSpace/$_.Size)*100,2)}} | Format-Table -AutoSize
@@ -249,12 +250,10 @@ foreach ($app in $apps) {
 Write-Log ""
 Write-Log "┌ DISQUES" 
 
-foreach ($disk in $script:disks) {
-    if ($disk.Size -gt 0) {
-        $freeGB  = [math]::Round($disk.FreeSpace/1GB,2)
-        $totalGB = [math]::Round($disk.Size/1GB,2)
-        $percent = [math]::Round(($disk.FreeSpace/$disk.Size)*100,2)
-        Write-Log ("| " + (Line "Disque $($disk.DeviceID)" "$freeGB / $totalGB GB ($percent`%)"))   # ———— Disque 
-    }
+foreach ($disk in $disksWithCapacity) {
+    $freeGB  = [math]::Round($disk.FreeSpace/1GB,2)
+    $totalGB = [math]::Round($disk.Size/1GB,2)
+    $percent = [math]::Round(($disk.FreeSpace/$disk.Size)*100,2)
+    Write-Log ("| " + (Line "Disque $($disk.DeviceID)" "$freeGB / $totalGB GB ($percent`%)"))   # ———— Disque 
 }
 Write-Log "└────────────────────────────────────────────"
