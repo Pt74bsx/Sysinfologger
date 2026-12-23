@@ -69,11 +69,7 @@ function Get-MachineInfo ($IPAddress) {
         $script:cpu = Get-CimInstance -CimSession $script:cimSession -ClassName CIM_Processor                                                           # ———— CPU
         $script:gpu = Get-CimInstance -CimSession $script:cimSession -ClassName CIM_VideoController                                                     # ———— GPU
         $script:disks = Get-CimInstance -CimSession $script:cimSession -ClassName CIM_LogicalDisk                                                       # ———— Disques
-        $script:language = (Get-CimInstance -CimSession $script:cimSession -ClassName CIM_OperatingSystem | Select-Object -ExpandProperty MUILanguages) # ———— Langage
         $script:programInstalled = Get-CimInstance -CimSession $script:cimSession -ClassName CIM_Product                                                # ———— Programmes installés
-
-        $script:hostname = Invoke-Command -Session $script:session -ScriptBlock { $env:COMPUTERNAME }                                                   # ———— Nom 
-        $script:ipLocal = Invoke-Command -Session $script:session -ScriptBlock { Get-NetIPConfiguration | Where-Object { $_.IPv4Address -ne $null } }   # ———— Réseau
     }
     else {
         # ———— MACHINE LOCAL ————————————————
@@ -83,12 +79,10 @@ function Get-MachineInfo ($IPAddress) {
         $script:cpu = Get-CimInstance -ClassName CIM_Processor                                                              # ———— CPU
         $script:gpu = Get-CimInstance -ClassName CIM_VideoController                                                        # ———— GPU
         $script:disks = Get-CimInstance -ClassName CIM_LogicalDisk                                                          # ———— Disques
-        $script:language = (Get-CimInstance -ClassName CIM_OperatingSystem | Select-Object -ExpandProperty MUILanguages)    # ———— Langage
         $script:programInstalled = Get-CimInstance -ClassName CIM_Product                                                   # ———— Programmes installés
-
-        $script:hostname = $env:COMPUTERNAME                                                                                # ———— Nom 
-        $script:ipLocal = Get-NetIPConfiguration | Where-Object { $_.IPv4Address -ne $null }                                # ———— Réseau
     }
+
+    $script:language = $script:os | Select-Object -ExpandProperty MUILanguages
 
     # ———— RAM 
     $script:totalRAM = [math]::Round($script:os.TotalVisibleMemorySize / 1MB, 2)
