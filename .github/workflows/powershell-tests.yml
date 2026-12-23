@@ -1,0 +1,19 @@
+name: PowerShell tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  collection:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vérifier la collecte simulée
+        shell: pwsh
+        run: ./tests/Check-Collection.ps1
